@@ -13,10 +13,13 @@ Repo: https://github.com/CodeGold8352/SDS-Kraken-Base-Drive (public fork of carr
 - `subsystems/CommandSwerveDrivetrain.java` — drivetrain + `configureAutoBuilder()` (PathPlanner, ApplyRobotSpeeds with wheel force feedforwards; path PID translation 10, rotation 7; flips paths on red)
 - `RobotContainer.java` — Xbox driver bindings, "Auto Mode" SendableChooser built by `AutoBuilder.buildAutoChooser("Square Test")`. Hold right bumper = `pathfindToPoseFlipped` to the Square Test start (2,3) at 1.5 m/s; release to cancel. Pathfinding uses `navgrid.json` (still the competition field grid).
 - `subsystems/Vision.java` — Limelight MegaTag2 corrections. Camera mount pose lives in code (`kCamera*`, test mount: fwd 0.330, side 0, up 0.127 m, angles 0) and is sent at startup with `setCameraPose_RobotSpace`, overwriting the Limelight web UI. Keep the UI matching.
+- `src/main/deploy/choreo/` — Choreo project (`CODE Gold.chor`, robot config) and `.traj` paths. PathPlannerLib loads them itself (`choreoAuto` autos / `PathPlannerPath.fromChoreoTrajectory`); no ChoreoLib vendordep. Edit in Choreo 2026, not by hand. Student how-to: `docs/CHOREO.md`.
 - `src/main/deploy/pathplanner/` — PathPlanner GUI files. `settings.json` = robot config (30 lb, 26x25 in bumpers, MOI estimated 0.95 kg·m²). Edit paths/autos in the PathPlanner app, not by hand.
 
 ## Autos
 - `Square Test` (folder Tuning): 4 straight 2 m legs (2,3)->(4,3)->(4,5)->(2,5)->(2,3), heading held 0°, 1.5 m/s, stops at each corner. Used to tune path PID and check odometry drift: measure end-position error over 5 runs.
+
+- `Choreo S-Curve` (folder Choreo): Vision On, then the Choreo sample `CG Sample S-Curve` (2,3)->(3.5,4)->(5,5), heading 0°, capped 2 m/s and 2.5 m/s². Starter samples were script-made; press Generate in Choreo to replace them with Choreo's solve.
 
 ## Git workflow
 - `main` is protected: PR + 1 approval, stale approvals dismissed, conversations must be resolved.

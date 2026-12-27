@@ -1,0 +1,84 @@
+{
+ "name": "CODE Gold",
+ "version": 2,
+ "type": "Swerve",
+ "variables": {
+  "expressions": {},
+  "poses": {}
+ },
+ "config": {
+  "frontLeft": {
+   "x": {
+    "exp": "10.375 in",
+    "val": 0.263525
+   },
+   "y": {
+    "exp": "9.875 in",
+    "val": 0.25082499999999996
+   }
+  },
+  "backLeft": {
+   "x": {
+    "exp": "-10.375 in",
+    "val": -0.263525
+   },
+   "y": {
+    "exp": "9.875 in",
+    "val": 0.25082499999999996
+   }
+  },
+  "mass": {
+   "exp": "13.6 kg",
+   "val": 13.6
+  },
+  "inertia": {
+   "exp": "0.95 kg m ^ 2",
+   "val": 0.95
+  },
+  "gearing": {
+   "exp": "6.026785714285714",
+   "val": 6.026785714285714
+  },
+  "radius": {
+   "exp": "2 in",
+   "val": 0.0508
+  },
+  "vmax": {
+   "exp": "4640 RPM",
+   "val": 485.8996637552213
+  },
+  "tmax": {
+   "exp": "1.2 N * m",
+   "val": 1.2
+  },
+  "cof": {
+   "exp": "1.2",
+   "val": 1.2
+  },
+  "bumper": {
+   "front": {
+    "exp": "13 in",
+    "val": 0.3302
+   },
+   "side": {
+    "exp": "12.5 in",
+    "val": 0.3175
+   },
+   "back": {
+    "exp": "13 in",
+    "val": 0.3302
+   }
+  },
+  "differentialTrackWidth": {
+   "exp": "19.75 in",
+   "val": 0.5016499999999999
+  }
+ },
+ "generationFeatures": [],
+ "codegen": {
+  "root": null,
+  "genVars": false,
+  "genTrajData": false,
+  "useChoreoLib": false
+ }
+}
