@@ -1,0 +1,25 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "named",
+          "data": {
+            "name": "Vision On"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "CG Sample S-Curve"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": "Choreo",
+  "choreoAuto": true
+}

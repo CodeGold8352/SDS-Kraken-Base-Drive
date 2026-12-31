@@ -47,7 +47,12 @@ public class RobotContainer {
     /* Limelight AprilTag corrections to the drivetrain's position estimate */
     private final Vision vision = new Vision(drivetrain);
 
-    /* Auto picker on the dashboard; lists every auto in src/main/deploy/pathplanner/autos */
+    /*
+     * Auto picker on the dashboard; lists every auto in src/main/deploy/pathplanner/autos.
+     * That includes Choreo autos (PathPlanner's "Choreo" auto folder): they run .traj files
+     * from src/main/deploy/choreo through the same path follower, PID, and red-side flipping.
+     * See docs/CHOREO.md.
+     */
     private final SendableChooser<Command> autoChooser;
 
     /* Drive-to-spot target: the Square Test start, (2, 3) m facing 0° (blue side; mirrored on red) */
@@ -66,7 +71,7 @@ public class RobotContainer {
         NamedCommands.registerCommand("Vision On", vision.setEnabledCommand(true));
         NamedCommands.registerCommand("Vision Off", vision.setEnabledCommand(false));
 
-        // Default selection is the Square Test; pick others from the "Auto Mode" chooser
+        // Default selection is the Square Test; pick others (PathPlanner or Choreo) from the "Auto Mode" chooser
         autoChooser = AutoBuilder.buildAutoChooser("Square Test");
         SmartDashboard.putData("Auto Mode", autoChooser);
 
